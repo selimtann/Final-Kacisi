@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FİNAL KAÇIŞI 🎓</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== BAŞLANGIÇ EKRANI ===== -->
+  <div id="screen-start" class="screen active">
+    <div class="start-bg-anim"></div>
+    <div class="start-content">
+      <div class="game-logo">
+        <span class="logo-emoji">🎓</span>
+        <h1 class="logo-title">FİNAL KAÇIŞI</h1>
+        <p class="logo-sub">Sonsuz Koşu Macerası</p>
+      </div>
+
+      <div class="name-box">
+        <label for="playerName">Adını gir, kahraman:</label>
+        <input type="text" id="playerName" maxlength="20" placeholder="Adın nedir?" autocomplete="off" />
+        <p id="name-error" class="error-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="start-buttons">
+        <button id="btn-play" class="btn btn-primary">🚀 OYUNA BAŞLA</button>
+        <button id="btn-help" class="btn btn-secondary">❓ NASIL OYNANIR</button>
+      </div>
+
+      <div class="high-score-display">
+        <span>🏆 En Yüksek Skor: </span><span id="hs-display">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== YARDIM EKRANI ===== -->
+  <div id="screen-help" class="screen">
+    <div class="help-panel">
+      <h2>📖 NASIL OYNANIR?</h2>
+      <ul class="help-list">
+        <li><span class="key">BOŞLUK / ↑ / W</span> Zıpla</li>
+        <li><span class="key">↓ / S</span> Çömel (Alçak engelden geç)</li>
+        <li><span class="key">P</span> Oyunu Duraklat / Devam Et</li>
+        <li><span class="key">Mobil</span> Yukarı kaydır = Zıpla, Aşağı kaydır = Çömel</li>
+      </ul>
+      <h3>🎯 Amaç</h3>
+      <p>Final sınavlarından kaçan öğrenci olarak mümkün olduğu kadar uzağa koş! Kitap yığınları, hoca silüetleri ve sınav kağıtlarından sakın.</p>
+      <h3>⭐ Puan & Seviye</h3>
+      <p>Her geçen saniye puan kazanırsın. Yıldız toplayarak bonus puan kazan. Her 500 puanda hız artar ve seviye atlanır!</p>
+      <h3>❤️ Can Sistemi</h3>
+      <p>3 canın var. Kalkan (🛡️) toplayarak geçici dokunulmazlık kazan.</p>
+      <button id="btn-help-back" class="btn btn-secondary">← Geri Dön</button>
+    </div>
+  </div>
+
+  <!-- ===== OYUN EKRANI ===== -->
+  <div id="screen-game" class="screen">
+    <div id="game-hud">
+      <div class="hud-left">
+        <span id="hud-name">👤 Oyuncu</span>
+        <span id="hud-level">SEVİYE 1</span>
+      </div>
+      <div class="hud-center">
+        <span id="hud-score">SKOR: 0</span>
+      </div>
+      <div class="hud-right">
+        <span id="hud-lives">❤️❤️❤️</span>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Duraklat overlay -->
+    <div id="pause-overlay" class="hidden">
+      <div class="pause-box">
+        <h2>⏸ DURAKLATILDI</h2>
+        <p>Devam etmek için <strong>P</strong> tuşuna bas</p>
+        <button id="btn-resume" class="btn btn-primary">▶ Devam Et</button>
+      </div>
+    </div>
+
+    <!-- Mobil kontrol butonları -->
+    <div id="mobile-controls">
+      <button id="mob-jump" class="mob-btn">⬆ ZIPLA</button>
+      <button id="mob-duck" class="mob-btn">⬇ ÇÖMEL</button>
+      <button id="mob-pause" class="mob-btn">⏸</button>
+    </div>
+  </div>
+
+  <!-- ===== GAME OVER EKRANI ===== -->
+  <div id="screen-gameover" class="screen">
+    <div class="gameover-panel">
+      <div id="go-emoji" class="go-emoji">💀</div>
+      <h2 id="go-title">OYUN BİTTİ!</h2>
+      <p id="go-message" class="go-message"></p>
+
+      <div class="go-stats">
+        <div class="stat-box">
+          <span class="stat-label">SKORUN</span>
+          <span id="go-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">EN YÜKSEK</span>
+          <span id="go-hs" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">SEVİYE</span>
+          <span id="go-level" class="stat-value">1</span>
+        </div>
+      </div>
+
+      <div id="new-record-badge" class="hidden">🎉 YENİ REKOR!</div>
+
+      <div class="go-buttons">
+        <button id="btn-restart" class="btn btn-primary">🔄 TEKRAR OYNA</button>
+        <button id="btn-menu" class="btn btn-secondary">🏠 Ana Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ses efektleri (Web Audio API ile JS'te oluşturulacak) -->
+
+  <script src="game.js"></script>
+</body>
+</html>
